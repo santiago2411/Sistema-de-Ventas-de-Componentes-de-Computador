@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecno Componentes S.A.S - Sistema de Ventas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-card: #111827;
+            --bg-sidebar: #080c18;
+            --accent: #00d4ff;
+            --accent2: #7c3aed;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #3b82f6;
+            --border: #1e293b;
+            --glass: rgba(17, 24, 39, 0.8);
+            --accent-gradient: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .bg-animation {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at 20% 20%, rgba(0,212,255,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 80%, rgba(124,58,237,0.06) 0%, transparent 50%),
+                        var(--bg-dark);
+        }
+        .bg-animation::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background-image: linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        .fade-in { animation: fadeIn 0.5s ease; }
+
+        /* LOGIN */
+        .login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .login-card {
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid rgba(0,212,255,0.2); border-radius: 24px;
+            padding: 3rem; width: 100%; max-width: 450px;
+            box-shadow: 0 0 60px rgba(0,212,255,0.1), 0 25px 50px -12px rgba(0,0,0,0.5);
+            position: relative; overflow: hidden;
+        }
+        .login-card::before {
+            content: ''; position: absolute; top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: var(--accent-gradient); border-radius: 24px; z-index: -1; opacity: 0.3;
+        }
+        .login-icon { width: 80px; height: 80px; margin: 0 auto 1.5rem; background: var(--accent-gradient); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; color: white; box-shadow: 0 0 30px rgba(0,212,255,0.3); }
+        .login-logo { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 2px; }
+        .login-subtitle { text-align: center; color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem; letter-spacing: 3px; text-transform: uppercase; }
+        .form-control, .form-select { background: rgba(15,23,42,0.6); border: 1px solid var(--border); color: var(--text-primary); border-radius: 12px; height: 56px; }
+        .form-control:focus, .form-select:focus { background: rgba(15,23,42,0.8); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,255,0.1); color: var(--text-primary); }
+        .form-floating label { color: var(--text-secondary); }
+        .form-floating>.form-control:focus~label, .form-floating>.form-control:not(:placeholder-shown)~label { color: var(--accent); }
+        .btn-glow {
+            background: var(--accent-gradient); border: none; border-radius: 12px; padding: 14px 28px;
+            color: white; font-weight: 600; font-size: 1rem; letter-spacing: 1px; text-transform: uppercase;
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,212,255,0.3); }
+        .btn-glow::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+        .btn-glow:hover::after { left: 100%; }
+        .btn-outline-glow { background: transparent; border: 1px solid var(--border); border-radius: 12px; padding: 14px 28px; color: var(--text-secondary); font-weight: 600; transition: all 0.3s ease; }
+        .btn-outline-glow:hover { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 20px rgba(0,212,255,0.1); }
+        .password-toggle { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--text-secondary); cursor: pointer; z-index: 10; }
+        .password-toggle:hover { color: var(--accent); }
+
+        /* SIDEBAR */
+        .sidebar { width: 280px; background: var(--bg-sidebar); border-right: 1px solid var(--border); min-height: 100vh; position: fixed; left: 0; top: 0; z-index: 1000; transition: all 0.3s ease; overflow-y: auto; }
+        .sidebar.collapsed { width: 80px; }
+        .sidebar-header { padding: 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; }
+        .sidebar-logo { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; font-weight: 700; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; white-space: nowrap; }
+        .sidebar.collapsed .sidebar-logo { display: none; }
+        .sidebar-toggle { background: none; border: none; color: var(--text-secondary); font-size: 1.2rem; cursor: pointer; transition: color 0.3s; }
+        .sidebar-toggle:hover { color: var(--accent); }
+        .sidebar-menu { padding: 1rem 0; list-style: none; }
+        .sidebar-menu li { margin: 0.3rem 1rem; }
+        .sidebar-menu a, .sidebar-menu .nav-btn { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.2rem; color: var(--text-secondary); text-decoration: none; border-radius: 12px; transition: all 0.3s ease; font-weight: 500; white-space: nowrap; border: none; background: none; width: 100%; cursor: pointer; font-size: 0.95rem; }
+        .sidebar-menu a:hover, .sidebar-menu a.active, .sidebar-menu .nav-btn:hover, .sidebar-menu .nav-btn.active { background: rgba(0,212,255,0.1); color: var(--accent); box-shadow: 0 0 20px rgba(0,212,255,0.1); }
+        .sidebar-menu a.active, .sidebar-menu .nav-btn.active { border-left: 3px solid var(--accent); }
+        .sidebar-menu i { font-size: 1.2rem; width: 24px; text-align: center; }
+        .sidebar.collapsed .menu-text { display: none; }
+        .sidebar-footer { position: absolute; bottom: 0; left: 0; right: 0; padding: 1rem; border-top: 1px solid var(--border); }
+        .user-info { display: flex; align-items: center; gap: 0.8rem; padding: 0.8rem; background: rgba(0,212,255,0.05); border-radius: 12px; }
+        .user-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; flex-shrink: 0; }
+        .user-details { overflow: hidden; }
+        .user-name { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); }
+        .user-role { font-size: 0.75rem; color: var(--text-secondary); }
+        .sidebar.collapsed .user-details { display: none; }
+
+        /* MAIN CONTENT */
+        .main-content { margin-left: 280px; padding: 2rem; min-height: 100vh; transition: margin-left 0.3s ease; }
+        .main-content.expanded { margin-left: 80px; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+        .page-title { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; font-weight: 700; background: var(--accent-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .datetime-display { display: flex; align-items: center; gap: 1.5rem; color: var(--text-secondary); font-size: 0.9rem; }
+        .datetime-display i { color: var(--accent); }
+
+        /* CARDS */
+        .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 1.8rem; position: relative; overflow: hidden; transition: all 0.3s ease; height: 100%; }
+        .stat-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--accent-gradient); opacity: 0; transition: opacity 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); border-color: rgba(0,212,255,0.3); }
+        .stat-card:hover::before { opacity: 1; }
+        .stat-icon { width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 1rem; }
+        .stat-icon.blue { background: rgba(59,130,246,0.15); color: #3b82f6; }
+        .stat-icon.purple { background: rgba(124,58,237,0.15); color: #7c3aed; }
+        .stat-icon.green { background: rgba(16,185,129,0.15); color: #10b981; }
+        .stat-icon.cyan { background: rgba(0,212,255,0.15); color: #00d4ff; }
+        .stat-value { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.3rem; }
+        .stat-label { color: var(--text-secondary); font-size: 0.9rem; font-weight: 500; }
+        .stat-change { font-size: 0.8rem; margin-top: 0.5rem; font-weight: 600; }
+        .stat-change.positive { color: var(--success); }
+        .stat-change.negative { color: var(--danger); }
+
+        .content-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; margin-bottom: 2rem; }
+        .content-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+        .content-card-title { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; font-weight: 600; color: var(--text-primary); display: flex; align-items: center; gap: 0.8rem; }
+        .content-card-title i { color: var(--accent); }
+
+        .tech-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+        .tech-table th { background: rgba(0,212,255,0.05); color: var(--accent); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; padding: 1rem; border-bottom: 2px solid var(--border); white-space: nowrap; }
+        .tech-table td { padding: 1rem; border-bottom: 1px solid var(--border); color: var(--text-secondary); font-size: 0.9rem; vertical-align: middle; }
+        .tech-table tbody tr { transition: all 0.2s ease; }
+        .tech-table tbody tr:hover { background: rgba(0,212,255,0.03); }
+        .tech-table tbody tr:last-child td { border-bottom: none; }
+
+        .badge-tech { padding: 0.4rem 0.8rem; border-radius: 8px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-tech.blue { background: rgba(59,130,246,0.15); color: #3b82f6; }
+        .badge-tech.green { background: rgba(16,185,129,0.15); color: #10b981; }
+        .badge-tech.purple { background: rgba(124,58,237,0.15); color: #7c3aed; }
+        .badge-tech.orange { background: rgba(245,158,11,0.15); color: #f59e0b; }
+        .badge-tech.red { background: rgba(239,68,68,0.15); color: #ef4444; }
+
+        .btn-tech { padding: 0.6rem 1.2rem; border-radius: 10px; font-weight: 600; font-size: 0.85rem; border: none; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-tech-primary { background: var(--accent-gradient); color: white; }
+        .btn-tech-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,212,255,0.3); }
+        .btn-tech-success { background: rgba(16,185,129,0.15); color: #10b981; }
+        .btn-tech-success:hover { background: rgba(16,185,129,0.25); box-shadow: 0 0 15px rgba(16,185,129,0.2); }
+        .btn-tech-danger { background: rgba(239,68,68,0.15); color: #ef4444; }
+        .btn-tech-danger:hover { background: rgba(239,68,68,0.25); box-shadow: 0 0 15px rgba(239,68,68,0.2); }
+        .btn-tech-info { background: rgba(59,130,246,0.15); color: #3b82f6; }
+        .btn-tech-info:hover { background: rgba(59,130,246,0.25); box-shadow: 0 0 15px rgba(59,130,246,0.2); }
+        .btn-tech-sm { padding: 0.4rem 0.8rem; font-size: 0.75rem; }
+
+        .form-label { color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.5rem; }
+        .form-tech .form-control, .form-tech .form-select { background: rgba(15,23,42,0.6); border: 1px solid var(--border); color: var(--text-primary); border-radius: 12px; padding: 0.8rem 1rem; font-size: 0.9rem; transition: all 0.3s ease; }
+        .form-tech .form-control:focus, .form-tech .form-select:focus { background: rgba(15,23,42,0.8); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,255,0.1); color: var(--text-primary); outline: none; }
+        .form-tech .form-control::placeholder { color: rgba(148,163,184,0.5); }
+        .form-tech .form-select option { background: var(--bg-card); color: var(--text-primary); }
+
+        .alert-tech { border: none; border-radius: 12px; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; animation: slideIn 0.4s ease; }
+        .alert-tech-success { background: rgba(16,185,129,0.1); border-left: 4px solid var(--success); color: #10b981; }
+        .alert-tech-danger { background: rgba(239,68,68,0.1); border-left: 4px solid var(--danger); color: #ef4444; }
+        .alert-tech-warning { background: rgba(245,158,11,0.1); border-left: 4px solid var(--warning); color: #f59e0b; }
+        .alert-tech-info { background: rgba(59,130,246,0.1); border-left: 4px solid var(--info); color: #3b82f6; }
+
+        .search-bar { position: relative; max-width: 350px; }
+        .search-bar input { background: rgba(15,23,42,0.6); border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 1rem 0.7rem 2.5rem; color: var(--text-primary); width: 100%; transition: all 0.3s; }
+        .search-bar input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,255,0.1); outline: none; }
+        .search-bar i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); }
+
+        .progress-tech { height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; overflow: hidden; }
+        .progress-tech-bar { height: 100%; border-radius: 4px; transition: width 0.6s ease; background: var(--accent-gradient); }
+
+        .welcome-banner {
+            background: var(--accent-gradient); border-radius: 20px; padding: 2rem; margin-bottom: 2rem;
+            position: relative; overflow: hidden;
+        }
+        .welcome-banner::before { content: ''; position: absolute; top: -50%; right: -10%; width: 300px; height: 300px; background: rgba(255,255,255,0.05); border-radius: 50%; }
+        .welcome-banner h2 { font-family: 'Orbitron', sans-serif; font-size: 1.5rem; margin-bottom: 0.5rem; position: relative; z-index: 1; }
+        .welcome-banner p { opacity: 0.9; position: relative; z-index: 1; }
+
+        .total-display { background: var(--accent-gradient); border-radius: 16px; padding: 1.5rem; text-align: center; margin-top: 1rem; }
+        .total-display .total-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.9; }
+        .total-display .total-value { font-family: 'Orbitron', sans-serif; font-size: 2rem; font-weight: 700; margin-top: 0.5rem; }
+
+        .chart-container { background: rgba(15,23,42,0.4); border-radius: 16px; padding: 1.5rem; border: 1px solid var(--border); }
+        .chart-bar { display: flex; align-items: flex-end; gap: 8px; height: 200px; padding-bottom: 2rem; position: relative; }
+        .chart-bar-item { flex: 1; background: var(--accent-gradient); border-radius: 8px 8px 0 0; min-height: 20px; position: relative; transition: all 0.3s ease; opacity: 0.8; }
+        .chart-bar-item:hover { opacity: 1; transform: scaleY(1.05); }
+        .chart-bar-label { position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; }
+        .chart-bar-value { position: absolute; top: -25px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; color: var(--accent); }
+
+        .empty-state { text-align: center; padding: 3rem; color: var(--text-secondary); }
+        .empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.5; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        @media (max-width: 992px) {
+            .sidebar { transform: translateX(-100%); width: 280px !important; }
+            .sidebar.show { transform: translateX(0); }
+            .main-content { margin-left: 0 !important; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- ==================== LOGIN PAGE ==================== -->
+    <div id="loginPage" class="login-page">
+        <div class="login-card fade-in">
+            <div class="login-icon"><i class="fas fa-microchip"></i></div>
+            <div class="login-logo">TECNO COMPONENTES</div>
+            <div class="login-subtitle">Sistema de Ventas</div>
+            <div id="loginAlert"></div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="loginUser" placeholder="Usuario" autocomplete="off">
+                    <label for="loginUser"><i class="fas fa-user me-2"></i>Usuario</label>
+                </div>
+                <div class="form-floating mb-4 position-relative">
+                    <input type="password" class="form-control" id="loginPass" placeholder="Contraseña">
+                    <label for="loginPass"><i class="fas fa-lock me-2"></i>Contraseña</label>
+                    <button type="button" class="password-toggle" onclick="togglePassword()">
+                        <i class="fas fa-eye" id="passIcon"></i>
+                    </button>
+                </div>
+                <div class="d-grid gap-3">
+                    <button type="submit" class="btn-glow"><i class="fas fa-sign-in-alt me-2"></i>Iniciar Sesión</button>
+                    <button type="button" class="btn-outline-glow" onclick="clearLogin()"><i class="fas fa-eraser me-2"></i>Limpiar</button>
+                </div>
+            </form>
+            <div class="text-center mt-4">
+                <small style="color: var(--text-secondary);">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Usuario: <strong style="color: var(--accent);">admin</strong> | Contraseña: <strong style="color: var(--accent);">123456</strong>
+                </small>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="mainApp" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                <span class="sidebar-logo">TECNO</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><button class="nav-btn active" data-section="dashboard" onclick="navigateTo('dashboard', this)"><i class="fas fa-home"></i><span class="menu-text">Inicio</span></button></li>
+                <li><button class="nav-btn" data-section="products" onclick="navigateTo('products', this)"><i class="fas fa-box"></i><span class="menu-text">Productos</span></button></li>
+                <li><button class="nav-btn" data-section="clients" onclick="navigateTo('clients', this)"><i class="fas fa-users"></i><span class="menu-text">Clientes</span></button></li>
+                <li><button class="nav-btn" data-section="sales" onclick="navigateTo('sales', this)"><i class="fas fa-shopping-cart"></i><span class="menu-text">Ventas</span></button></li>
+                <li><button class="nav-btn" data-section="reports" onclick="navigateTo('reports', this)"><i class="fas fa-chart-bar"></i><span class="menu-text">Reportes</span></button></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">A</div>
+                    <div class="user-details">
+                        <div class="user-name">Administrador</div>
+                        <div class="user-role">Sistema de Ventas</div>
+                    </div>
+                </div>
+                <button class="btn-tech btn-tech-danger w-100 mt-2" onclick="logout()">
+                    <i class="fas fa-sign-out-alt me-2"></i><span class="menu-text">Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <div class="top-bar">
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                <div class="datetime-display">
+                    <span><i class="far fa-calendar-alt"></i> <span id="currentDate"></span></span>
+                    <span><i class="far fa-clock"></i> <span id="currentTime"></span></span>
+                </div>
+            </div>
+            <div id="alertsContainer"></div>
+
+            <!-- ==================== DASHBOARD ==================== -->
+            <section id="dashboardSection" class="fade-in">
+                <div class="welcome-banner">
+                    <h2><i class="fas fa-rocket me-2"></i>¡Bienvenido al Sistema!</h2>
+                    <p>Gestiona tus productos, clientes y ventas de manera eficiente y profesional.</p>
+                </div>
+                <div class="row g-4 mb-4">
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fas fa-box"></i></div>
+                            <div class="stat-value" id="dashTotalProducts">0</div>
+                            <div class="stat-label">Total Productos</div>
+                            <div class="stat-change positive"><i class="fas fa-arrow-up me-1"></i>En inventario</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+                            <div class="stat-value" id="dashTotalClients">0</div>
+                            <div class="stat-label">Total Clientes</div>
+                            <div class="stat-change positive"><i class="fas fa-arrow-up me-1"></i>Registrados</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fas fa-shopping-cart"></i></div>
+                            <div class="stat-value" id="dashTotalSales">0</div>
+                            <div class="stat-label">Total Ventas</div>
+                            <div class="stat-change positive"><i class="fas fa-arrow-up me-1"></i>Realizadas</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon cyan"><i class="fas fa-dollar-sign"></i></div>
+                            <div class="stat-value" id="dashTotalRevenue">$0</div>
+                            <div class="stat-label">Ingresos Totales</div>
+                            <div class="stat-change positive"><i class="fas fa-arrow-up me-1"></i>Acumulado</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-chart-line"></i> Ventas Recientes</div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="tech-table">
+                                    <thead><tr><th>ID</th><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Total</th><th>Fecha</th></tr></thead>
+                                    <tbody id="recentSalesTable"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-fire"></i> Productos Destacados</div>
+                            </div>
+                            <div id="topProductsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== PRODUCTS ==================== -->
+            <section id="productsSection" style="display: none;" class="fade-in">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-plus-circle"></i> <span id="productFormTitle">Nuevo Producto</span></div>
+                            </div>
+                            <form id="productForm" class="form-tech" onsubmit="handleProductSubmit(event)">
+                                <input type="hidden" id="productEditId">
+                                <div class="mb-3">
+                                    <label class="form-label">Código</label>
+                                    <input type="text" class="form-control" id="productCode" placeholder="Ej: PROD-001" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre del Producto</label>
+                                    <input type="text" class="form-control" id="productName" placeholder="Ej: RAM DDR4 16GB" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Categoría</label>
+                                    <select class="form-select" id="productCategory" required>
+                                        <option value="">Seleccione categoría</option>
+                                        <option value="Memoria RAM">Memoria RAM</option>
+                                        <option value="Almacenamiento">Almacenamiento</option>
+                                        <option value="Tarjeta Gráfica">Tarjeta Gráfica</option>
+                                        <option value="Procesador">Procesador</option>
+                                        <option value="Placa Madre">Placa Madre</option>
+                                        <option value="Periféricos">Periféricos</option>
+                                        <option value="Fuente de Poder">Fuente de Poder</option>
+                                        <option value="Case/Chasis">Case/Chasis</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Precio ($)</label>
+                                    <input type="number" class="form-control" id="productPrice" placeholder="Ej: 150.00" min="0.01" step="0.01" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Cantidad en Inventario</label>
+                                    <input type="number" class="form-control" id="productStock" placeholder="Ej: 50" min="1" required>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn-tech btn-tech-primary"><i class="fas fa-save me-2"></i>Guardar Producto</button>
+                                    <button type="button" class="btn-tech btn-outline-glow" onclick="clearProductForm()"><i class="fas fa-eraser me-2"></i>Limpiar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-list"></i> Lista de Productos</div>
+                                <div class="search-bar">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="productSearch" placeholder="Buscar producto..." onkeyup="searchProducts()">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="tech-table">
+                                    <thead><tr><th>Código</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead>
+                                    <tbody id="productsTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== CLIENTS ==================== -->
+            <section id="clientsSection" style="display: none;" class="fade-in">
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-user-plus"></i> <span id="clientFormTitle">Nuevo Cliente</span></div>
+                            </div>
+                            <form id="clientForm" class="form-tech" onsubmit="handleClientSubmit(event)">
+                                <input type="hidden" id="clientEditId">
+                                <div class="mb-3">
+                                    <label class="form-label">Documento</label>
+                                    <input type="text" class="form-control" id="clientDoc" placeholder="Ej: 1234567890" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Nombre Completo</label>
+                                    <input type="text" class="form-control" id="clientName" placeholder="Ej: Juan Pérez" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Correo Electrónico</label>
+                                    <input type="email" class="form-control" id="clientEmail" placeholder="Ej: juan@email.com" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="clientPhone" placeholder="Ej: 3001234567" required>
+                                </div>
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn-tech btn-tech-primary"><i class="fas fa-save me-2"></i>Guardar Cliente</button>
+                                    <button type="button" class="btn-tech btn-outline-glow" onclick="clearClientForm()"><i class="fas fa-eraser me-2"></i>Limpiar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-list"></i> Lista de Clientes</div>
+                                <div class="search-bar">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="clientSearch" placeholder="Buscar cliente..." onkeyup="searchClients()">
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="tech-table">
+                                    <thead><tr><th>Documento</th><th>Nombre</th><th>Correo</th><th>Teléfono</th><th>Acciones</th></tr></thead>
+                                    <tbody id="clientsTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== SALES ==================== -->
+            <section id="salesSection" style="display: none;" class="fade-in">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-cart-plus"></i> Nueva Venta</div>
+                            </div>
+                            <form id="saleForm" class="form-tech" onsubmit="handleSaleSubmit(event)">
+                                <div class="mb-3">
+                                    <label class="form-label">Cliente</label>
+                                    <select class="form-select" id="saleClient" required>
+                                        <option value="">Seleccione un cliente</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Producto</label>
+                                    <select class="form-select" id="saleProduct" required onchange="updateSaleInfo()">
+                                        <option value="">Seleccione un producto</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Precio Unitario</label>
+                                    <input type="text" class="form-control" id="salePrice" readonly style="background: rgba(0,0,0,0.3);">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Stock Disponible</label>
+                                    <input type="text" class="form-control" id="saleStock" readonly style="background: rgba(0,0,0,0.3);">
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label">Cantidad</label>
+                                    <input type="number" class="form-control" id="saleQuantity" placeholder="Ej: 2" min="1" onchange="calculateTotal()" onkeyup="calculateTotal()" required>
+                                </div>
+                                <div class="total-display">
+                                    <div class="total-label">Total a Pagar</div>
+                                    <div class="total-value" id="saleTotal">$0.00</div>
+                                </div>
+                                <div class="d-grid gap-2 mt-3">
+                                    <button type="submit" class="btn-tech btn-tech-primary"><i class="fas fa-check-circle me-2"></i>Realizar Venta</button>
+                                    <button type="button" class="btn-tech btn-outline-glow" onclick="clearSaleForm()"><i class="fas fa-eraser me-2"></i>Limpiar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-lg-7">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-receipt"></i> Historial de Ventas</div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="tech-table">
+                                    <thead><tr><th>ID</th><th>Cliente</th><th>Producto</th><th>Cant.</th><th>Total</th><th>Fecha</th></tr></thead>
+                                    <tbody id="salesTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== REPORTS ==================== -->
+            <section id="reportsSection" style="display: none;" class="fade-in">
+                <div class="row g-4 mb-4">
+                    <div class="col-xl-4 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fas fa-box"></i></div>
+                            <div class="stat-value" id="repTotalProducts">0</div>
+                            <div class="stat-label">Productos Registrados</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+                            <div class="stat-value" id="repTotalClients">0</div>
+                            <div class="stat-label">Clientes Registrados</div>
+                        </div>
+                    </div>
+                    <div class="col-xl-4 col-md-6">
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fas fa-shopping-cart"></i></div>
+                            <div class="stat-value" id="repTotalSales">0</div>
+                            <div class="stat-label">Ventas Realizadas</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-trophy"></i> Productos Más Vendidos</div>
+                            </div>
+                            <div id="topSellingProducts"></div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-warehouse"></i> Inventario Disponible</div>
+                            </div>
+                            <div id="inventoryReport"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-4 mt-2">
+                    <div class="col-12">
+                        <div class="content-card">
+                            <div class="content-card-header">
+                                <div class="content-card-title"><i class="fas fa-chart-bar"></i> Gráfico de Ventas por Producto</div>
+                            </div>
+                            <div class="chart-container">
+                                <div class="chart-bar" id="salesChart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        // ==================== DATA STORAGE ====================
+        let products = JSON.parse(localStorage.getItem('tecno_products')) || [
+            { id: 1, code: 'RAM-001', name: 'RAM DDR4 16GB Corsair Vengeance', category: 'Memoria RAM', price: 89.99, stock: 45 },
+            { id: 2, code: 'SSD-001', name: 'SSD Kingston NV2 1TB M.2 NVMe', category: 'Almacenamiento', price: 65.50, stock: 32 },
+            { id: 3, code: 'GPU-001', name: 'NVIDIA GeForce RTX 4060 8GB', category: 'Tarjeta Gráfica', price: 329.99, stock: 12 },
+            { id: 4, code: 'PER-001', name: 'Teclado Mecánico Gamer RGB Redragon', category: 'Periféricos', price: 45.00, stock: 28 },
+            { id: 5, code: 'PER-002', name: 'Mouse Gamer RGB Logitech G502', category: 'Periféricos', price: 59.99, stock: 35 },
+            { id: 6, code: 'CPU-001', name: 'Intel Core i7-13700K 16 Núcleos', category: 'Procesador', price: 389.99, stock: 8 },
+            { id: 7, code: 'MB-001', name: 'ASUS ROG STRIX Z790-E Gaming', category: 'Placa Madre', price: 499.99, stock: 6 },
+            { id: 8, code: 'PSU-001', name: 'Corsair RM850x 850W 80 Plus Gold', category: 'Fuente de Poder', price: 139.99, stock: 15 }
+        ];
+
+        let clients = JSON.parse(localStorage.getItem('tecno_clients')) || [
+            { id: 1, document: '1234567890', name: 'Juan Carlos Pérez García', email: 'juan.perez@email.com', phone: '3001234567' },
+            { id: 2, document: '9876543210', name: 'María Fernanda López', email: 'maria.lopez@email.com', phone: '3109876543' },
+            { id: 3, document: '4567891234', name: 'Carlos Andrés Rodríguez', email: 'carlos.rodriguez@email.com', phone: '3204567891' },
+            { id: 4, document: '7891234567', name: 'Ana Lucía Martínez', email: 'ana.martinez@email.com', phone: '3157891234' }
+        ];
+
+        let sales = JSON.parse(localStorage.getItem('tecno_sales')) || [
+            { id: 1, clientId: 1, productId: 1, quantity: 2, total: 179.98, date: '2026-07-01 10:30:00' },
+            { id: 2, clientId: 2, productId: 3, quantity: 1, total: 329.99, date: '2026-07-02 14:15:00' },
+            { id: 3, clientId: 3, productId: 2, quantity: 3, total: 196.50, date: '2026-07-02 16:45:00' },
+            { id: 4, clientId: 1, productId: 4, quantity: 1, total: 45.00, date: '2026-07-03 09:20:00' },
+            { id: 5, clientId: 4, productId: 5, quantity: 2, total: 119.98, date: '2026-07-03 11:00:00' },
+            { id: 6, clientId: 2, productId: 1, quantity: 1, total: 89.99, date: '2026-07-04 08:30:00' }
+        ];
+
+        let nextProductId = Math.max(...products.map(p => p.id), 0) + 1;
+        let nextClientId = Math.max(...clients.map(c => c.id), 0) + 1;
+        let nextSaleId = Math.max(...sales.map(s => s.id), 0) + 1;
+        let editingProductId = null;
+        let editingClientId = null;
+
+        // ==================== SAVE DATA ====================
+        function saveData() {
+            localStorage.setItem('tecno_products', JSON.stringify(products));
+            localStorage.setItem('tecno_clients', JSON.stringify(clients));
+            localStorage.setItem('tecno_sales', JSON.stringify(sales));
+        }
+
+        // ==================== ALERTS ====================
+        function showAlert(message, type = 'success', container = 'alertsContainer') {
+            const containerEl = document.getElementById(container);
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert-tech alert-tech-${type}`;
+            const icons = { success: 'check-circle', danger: 'times-circle', warning: 'exclamation-triangle', info: 'info-circle' };
+            alertDiv.innerHTML = `<i class="fas fa-${icons[type]}"></i><span>${message}</span>`;
+            containerEl.appendChild(alertDiv);
+            setTimeout(() => { alertDiv.remove(); }, 4000);
+        }
+
+        // ==================== LOGIN ====================
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value.trim();
+            const pass = document.getElementById('loginPass').value;
+            const alertDiv = document.getElementById('loginAlert');
+
+            if (!user || !pass) {
+                alertDiv.innerHTML = '<div class="alert-tech alert-tech-danger"><i class="fas fa-times-circle"></i><span>Por favor complete todos los campos</span></div>';
+                return;
+            }
+
+            if (user === 'admin' && pass === '123456') {
+                alertDiv.innerHTML = '<div class="alert-tech alert-tech-success"><i class="fas fa-check-circle"></i><span>¡Inicio de sesión exitoso! Redirigiendo...</span></div>';
+                setTimeout(() => {
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('mainApp').style.display = 'block';
+                    initApp();
+                }, 1000);
+            } else {
+                alertDiv.innerHTML = '<div class="alert-tech alert-tech-danger"><i class="fas fa-times-circle"></i><span>Usuario o contraseña incorrectos</span></div>';
+            }
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('loginPass');
+            const icon = document.getElementById('passIcon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        function clearLogin() {
+            document.getElementById('loginUser').value = '';
+            document.getElementById('loginPass').value = '';
+            document.getElementById('loginAlert').innerHTML = '';
+        }
+
+        function logout() {
+            if (confirm('¿Está seguro de cerrar sesión?')) {
+                document.getElementById('mainApp').style.display = 'none';
+                document.getElementById('loginPage').style.display = 'flex';
+                clearLogin();
+            }
+        }
+
+        // ==================== SIDEBAR & NAVIGATION ====================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            document.getElementById('mainContent').classList.toggle('expanded');
+        }
+
+        function navigateTo(section, btnElement) {
+            const sections = ['dashboard', 'products', 'clients', 'sales', 'reports'];
+            const titles = { dashboard: 'Dashboard', products: 'Gestión de Productos', clients: 'Gestión de Clientes', sales: 'Ventas', reports: 'Reportes' };
+
+            // Ocultar todas las secciones
+            sections.forEach(s => {
+                document.getElementById(s + 'Section').style.display = 'none';
+            });
+
+            // Mostrar la sección seleccionada
+            document.getElementById(section + 'Section').style.display = 'block';
+
+            // Actualizar menú activo
+            document.querySelectorAll('.sidebar-menu .nav-btn').forEach(b => b.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+
+            // Actualizar título
+            document.getElementById('pageTitle').textContent = titles[section];
+            document.getElementById('alertsContainer').innerHTML = '';
+
+            // Cerrar sidebar en móvil
+            if (window.innerWidth < 992) {
+                document.getElementById('sidebar').classList.remove('show');
+            }
+
+            // Refrescar datos
+            if (section === 'dashboard') updateDashboard();
+            if (section === 'products') { renderProducts(); clearProductForm(); }
+            if (section === 'clients') { renderClients(); clearClientForm(); }
+            if (section === 'sales') { initSaleForm(); renderSales(); clearSaleForm(); }
+            if (section === 'reports') updateReports();
+        }
+
+        // ==================== DATETIME ====================
+        function updateDateTime() {
+            const now = new Date();
+            const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('es-ES', dateOptions);
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        // ==================== DASHBOARD ====================
+        function updateDashboard() {
+            document.getElementById('dashTotalProducts').textContent = products.length;
+            document.getElementById('dashTotalClients').textContent = clients.length;
+            document.getElementById('dashTotalSales').textContent = sales.length;
+            const revenue = sales.reduce((sum, s) => sum + s.total, 0);
+            document.getElementById('dashTotalRevenue').textContent = '$' + revenue.toFixed(2);
+
+            const recentSales = [...sales].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 5);
+            const tbody = document.getElementById('recentSalesTable');
+            tbody.innerHTML = recentSales.map(s => {
+                const client = clients.find(c => c.id === s.clientId);
+                const product = products.find(p => p.id === s.productId);
+                return `<tr><td>#${s.id}</td><td>${client ? client.name : 'N/A'}</td><td>${product ? product.name : 'N/A'}</td><td>${s.quantity}</td><td>$${s.total.toFixed(2)}</td><td>${s.date}</td></tr>`;
+            }).join('');
+
+            const productSales = {};
+            sales.forEach(s => { productSales[s.productId] = (productSales[s.productId] || 0) + s.quantity; });
+            const topProducts = Object.entries(productSales).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const topList = document.getElementById('topProductsList');
+            topList.innerHTML = topProducts.map(([pid, qty]) => {
+                const p = products.find(pr => pr.id == pid);
+                if (!p) return '';
+                const maxSales = topProducts[0][1];
+                const pct = (qty / maxSales) * 100;
+                return `<div class="mb-3"><div class="d-flex justify-content-between align-items-center mb-1"><span style="font-size:0.85rem;font-weight:600;">${p.name}</span><span style="color:var(--accent);font-weight:700;">${qty} vendidos</span></div><div class="progress-tech"><div class="progress-tech-bar" style="width:${pct}%"></div></div></div>`;
+            }).join('');
+        }
+
+        // ==================== PRODUCTS ====================
+        function renderProducts(filter = '') {
+            const tbody = document.getElementById('productsTableBody');
+            const filtered = products.filter(p => 
+                p.name.toLowerCase().includes(filter.toLowerCase()) || 
+                p.code.toLowerCase().includes(filter.toLowerCase()) ||
+                p.category.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-box-open"></i><p>No se encontraron productos</p></div></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(p => `
+                <tr>
+                    <td><span class="badge-tech blue">${p.code}</span></td>
+                    <td style="font-weight:600;color:var(--text-primary);">${p.name}</td>
+                    <td><span class="badge-tech purple">${p.category}</span></td>
+                    <td style="font-weight:700;color:var(--accent);">$${p.price.toFixed(2)}</td>
+                    <td><span class="badge-tech ${p.stock < 10 ? 'red' : 'green'}">${p.stock}</span></td>
+                    <td>
+                        <button class="btn-tech btn-tech-info btn-tech-sm me-1" onclick="editProduct(${p.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-tech btn-tech-danger btn-tech-sm" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function searchProducts() {
+            renderProducts(document.getElementById('productSearch').value);
+        }
+
+        function handleProductSubmit(e) {
+            e.preventDefault();
+            const code = document.getElementById('productCode').value.trim();
+            const name = document.getElementById('productName').value.trim();
+            const category = document.getElementById('productCategory').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const stock = parseInt(document.getElementById('productStock').value);
+
+            if (!code || !name || !category || isNaN(price) || isNaN(stock)) {
+                showAlert('Todos los campos son obligatorios', 'warning'); return;
+            }
+            if (price <= 0) { showAlert('El precio debe ser mayor a cero', 'warning'); return; }
+            if (stock <= 0) { showAlert('La cantidad debe ser mayor a cero', 'warning'); return; }
+
+            if (editingProductId) {
+                const idx = products.findIndex(p => p.id === editingProductId);
+                if (idx !== -1) {
+                    products[idx] = { ...products[idx], code, name, category, price, stock };
+                    showAlert('Producto actualizado correctamente', 'success');
+                }
+                editingProductId = null;
+                document.getElementById('productFormTitle').textContent = 'Nuevo Producto';
+            } else {
+                if (products.some(p => p.code === code)) {
+                    showAlert('El código ya existe', 'warning'); return;
+                }
+                products.push({ id: nextProductId++, code, name, category, price, stock });
+                showAlert('Producto registrado correctamente', 'success');
+            }
+
+            saveData();
+            renderProducts();
+            clearProductForm();
+        }
+
+        function editProduct(id) {
+            const p = products.find(pr => pr.id === id);
+            if (!p) return;
+            editingProductId = id;
+            document.getElementById('productEditId').value = id;
+            document.getElementById('productCode').value = p.code;
+            document.getElementById('productName').value = p.name;
+            document.getElementById('productCategory').value = p.category;
+            document.getElementById('productPrice').value = p.price;
+            document.getElementById('productStock').value = p.stock;
+            document.getElementById('productFormTitle').textContent = 'Editar Producto';
+            showAlert('Modo edición activado', 'info');
+        }
+
+        function deleteProduct(id) {
+            if (!confirm('¿Eliminar este producto?')) return;
+            products = products.filter(p => p.id !== id);
+            saveData();
+            renderProducts();
+            showAlert('Producto eliminado', 'success');
+        }
+
+        function clearProductForm() {
+            editingProductId = null;
+            document.getElementById('productForm').reset();
+            document.getElementById('productEditId').value = '';
+            document.getElementById('productFormTitle').textContent = 'Nuevo Producto';
+        }
+
+        // ==================== CLIENTS ====================
+        function renderClients(filter = '') {
+            const tbody = document.getElementById('clientsTableBody');
+            const filtered = clients.filter(c => 
+                c.name.toLowerCase().includes(filter.toLowerCase()) || 
+                c.document.includes(filter) ||
+                c.email.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state"><i class="fas fa-user-slash"></i><p>No se encontraron clientes</p></div></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(c => `
+                <tr>
+                    <td><span class="badge-tech blue">${c.document}</span></td>
+                    <td style="font-weight:600;color:var(--text-primary);">${c.name}</td>
+                    <td>${c.email}</td>
+                    <td>${c.phone}</td>
+                    <td>
+                        <button class="btn-tech btn-tech-info btn-tech-sm me-1" onclick="editClient(${c.id})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-tech btn-tech-danger btn-tech-sm" onclick="deleteClient(${c.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function searchClients() {
+            renderClients(document.getElementById('clientSearch').value);
+        }
+
+        function handleClientSubmit(e) {
+            e.preventDefault();
+            const documento = document.getElementById('clientDoc').value.trim();
+            const name = document.getElementById('clientName').value.trim();
+            const email = document.getElementById('clientEmail').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+
+            if (!documento || !name || !email || !phone) {
+                showAlert('Todos los campos son obligatorios', 'warning'); return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showAlert('Ingrese un correo electrónico válido', 'warning'); return;
+            }
+
+            if (editingClientId) {
+                const idx = clients.findIndex(c => c.id === editingClientId);
+                if (idx !== -1) {
+                    clients[idx] = { ...clients[idx], document: documento, name, email, phone };
+                    showAlert('Cliente actualizado correctamente', 'success');
+                }
+                editingClientId = null;
+                document.getElementById('clientFormTitle').textContent = 'Nuevo Cliente';
+            } else {
+                if (clients.some(c => c.document === documento)) {
+                    showAlert('El documento ya existe', 'warning'); return;
+                }
+                clients.push({ id: nextClientId++, document: documento, name, email, phone });
+                showAlert('Cliente registrado correctamente', 'success');
+            }
+
+            saveData();
+            renderClients();
+            clearClientForm();
+        }
+
+        function editClient(id) {
+            const c = clients.find(cl => cl.id === id);
+            if (!c) return;
+            editingClientId = id;
+            document.getElementById('clientEditId').value = id;
+            document.getElementById('clientDoc').value = c.document;
+            document.getElementById('clientName').value = c.name;
+            document.getElementById('clientEmail').value = c.email;
+            document.getElementById('clientPhone').value = c.phone;
+            document.getElementById('clientFormTitle').textContent = 'Editar Cliente';
+            showAlert('Modo edición activado', 'info');
+        }
+
+        function deleteClient(id) {
+            if (!confirm('¿Eliminar este cliente?')) return;
+            clients = clients.filter(c => c.id !== id);
+            saveData();
+            renderClients();
+            showAlert('Cliente eliminado', 'success');
+        }
+
+        function clearClientForm() {
+            editingClientId = null;
+            document.getElementById('clientForm').reset();
+            document.getElementById('clientEditId').value = '';
+            document.getElementById('clientFormTitle').textContent = 'Nuevo Cliente';
+        }
+
+        // ==================== SALES ====================
+        function initSaleForm() {
+            const clientSelect = document.getElementById('saleClient');
+            const productSelect = document.getElementById('saleProduct');
+
+            clientSelect.innerHTML = '<option value="">Seleccione un cliente</option>' + 
+                clients.map(c => `<option value="${c.id}">${c.name} (${c.document})</option>`).join('');
+
+            productSelect.innerHTML = '<option value="">Seleccione un producto</option>' + 
+                products.filter(p => p.stock > 0).map(p => `<option value="${p.id}">${p.name} - $${p.price.toFixed(2)} (Stock: ${p.stock})</option>`).join('');
+        }
+
+        function updateSaleInfo() {
+            const productId = parseInt(document.getElementById('saleProduct').value);
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                document.getElementById('salePrice').value = '$' + product.price.toFixed(2);
+                document.getElementById('saleStock').value = product.stock + ' unidades';
+            } else {
+                document.getElementById('salePrice').value = '';
+                document.getElementById('saleStock').value = '';
+            }
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const productId = parseInt(document.getElementById('saleProduct').value);
+            const quantity = parseInt(document.getElementById('saleQuantity').value) || 0;
+            const product = products.find(p => p.id === productId);
+
+            if (product && quantity > 0) {
+                const total = product.price * quantity;
+                document.getElementById('saleTotal').textContent = '$' + total.toFixed(2);
+            } else {
+                document.getElementById('saleTotal').textContent = '$0.00';
+            }
+        }
+
+        function handleSaleSubmit(e) {
+            e.preventDefault();
+            const clientId = parseInt(document.getElementById('saleClient').value);
+            const productId = parseInt(document.getElementById('saleProduct').value);
+            const quantity = parseInt(document.getElementById('saleQuantity').value);
+
+            if (!clientId || !productId || !quantity) {
+                showAlert('Todos los campos son obligatorios', 'warning'); return;
+            }
+
+            const product = products.find(p => p.id === productId);
+            if (!product) { showAlert('Producto no encontrado', 'danger'); return; }
+
+            if (quantity <= 0) { showAlert('La cantidad debe ser mayor a cero', 'warning'); return; }
+            if (quantity > product.stock) { showAlert(`Stock insuficiente. Solo hay ${product.stock} unidades disponibles`, 'danger'); return; }
+
+            const total = product.price * quantity;
+            const now = new Date();
+            const dateStr = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0') + '-' + String(now.getDate()).padStart(2,'0') + ' ' + 
+                           String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0') + ':' + String(now.getSeconds()).padStart(2,'0');
+
+            sales.push({ id: nextSaleId++, clientId, productId, quantity, total, date: dateStr });
+            product.stock -= quantity;
+
+            saveData();
+            renderSales();
+            clearSaleForm();
+            showAlert(`¡Venta realizada exitosamente! Total: $${total.toFixed(2)}`, 'success');
+        }
+
+        function renderSales() {
+            const tbody = document.getElementById('salesTableBody');
+            const sortedSales = [...sales].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            if (sortedSales.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state"><i class="fas fa-receipt"></i><p>No hay ventas registradas</p></div></td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = sortedSales.map(s => {
+                const client = clients.find(c => c.id === s.clientId);
+                const product = products.find(p => p.id === s.productId);
+                return `<tr><td>#${s.id}</td><td>${client ? client.name : 'N/A'}</td><td>${product ? product.name : 'N/A'}</td><td>${s.quantity}</td><td style="font-weight:700;color:var(--accent);">$${s.total.toFixed(2)}</td><td>${s.date}</td></tr>`;
+            }).join('');
+        }
+
+        function clearSaleForm() {
+            document.getElementById('saleForm').reset();
+            document.getElementById('salePrice').value = '';
+            document.getElementById('saleStock').value = '';
+            document.getElementById('saleTotal').textContent = '$0.00';
+            initSaleForm();
+        }
+
+        // ==================== REPORTS ====================
+        function updateReports() {
+            document.getElementById('repTotalProducts').textContent = products.length;
+            document.getElementById('repTotalClients').textContent = clients.length;
+            document.getElementById('repTotalSales').textContent = sales.length;
+
+            // Top selling products
+            const productSales = {};
+            sales.forEach(s => { productSales[s.productId] = (productSales[s.productId] || 0) + s.quantity; });
+            const sorted = Object.entries(productSales).sort((a, b) => b[1] - a[1]);
+            const maxQty = sorted.length > 0 ? sorted[0][1] : 1;
+
+            const topDiv = document.getElementById('topSellingProducts');
+            if (sorted.length === 0) {
+                topDiv.innerHTML = '<div class="empty-state"><i class="fas fa-trophy"></i><p>No hay ventas registradas</p></div>';
+            } else {
+                topDiv.innerHTML = sorted.map(([pid, qty]) => {
+                    const p = products.find(pr => pr.id == pid);
+                    if (!p) return '';
+                    const pct = (qty / maxQty) * 100;
+                    return `<div class="mb-3"><div class="d-flex justify-content-between align-items-center mb-1"><span style="font-size:0.85rem;font-weight:600;color:var(--text-primary);">${p.name}</span><span style="color:var(--accent);font-weight:700;">${qty} uds</span></div><div class="progress-tech"><div class="progress-tech-bar" style="width:${pct}%"></div></div></div>`;
+                }).join('');
+            }
+
+            // Inventory report
+            const invDiv = document.getElementById('inventoryReport');
+            const sortedProducts = [...products].sort((a, b) => a.stock - b.stock);
+            const maxStock = Math.max(...products.map(p => p.stock), 1);
+
+            invDiv.innerHTML = sortedProducts.map(p => {
+                const pct = (p.stock / maxStock) * 100;
+                const color = p.stock < 10 ? 'var(--danger)' : p.stock < 20 ? 'var(--warning)' : 'var(--accent)';
+                return `<div class="mb-3"><div class="d-flex justify-content-between align-items-center mb-1"><span style="font-size:0.85rem;font-weight:600;color:var(--text-primary);">${p.name}</span><span style="color:${color};font-weight:700;">${p.stock} uds</span></div><div class="progress-tech"><div class="progress-tech-bar" style="width:${pct}%;background:${color};"></div></div></div>`;
+            }).join('');
+
+            // Sales chart
+            const chartDiv = document.getElementById('salesChart');
+            if (sorted.length === 0) {
+                chartDiv.innerHTML = '<div class="empty-state" style="width:100%;"><i class="fas fa-chart-bar"></i><p>No hay datos para mostrar</p></div>';
+            } else {
+                const chartData = sorted.slice(0, 8);
+                const chartMax = chartData[0][1];
+                chartDiv.innerHTML = chartData.map(([pid, qty]) => {
+                    const p = products.find(pr => pr.id == pid);
+                    const height = (qty / chartMax) * 100;
+                    return `<div class="chart-bar-item" style="height:${height}%"><div class="chart-bar-value">${qty}</div><div class="chart-bar-label">${p ? p.name.substring(0,12) + '...' : 'N/A'}</div></div>`;
+                }).join('');
+            }
+        }
+
+        // ==================== INIT ====================
+        function initApp() {
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            updateDashboard();
+            renderProducts();
+            renderClients();
+            initSaleForm();
+            renderSales();
+        }
+
+        // Check if already logged in (for demo purposes, auto-login)
+        // Remove this line if you want manual login every time
+        // initApp(); document.getElementById('loginPage').style.display = 'none'; document.getElementById('mainApp').style.display = 'block';
+    </script>
+</body>
+</html>
